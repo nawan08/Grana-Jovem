@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Grana Jovem: organize receitas e despesas, acompanhe metas e aprenda educação financeira de um jeito simples.">
+    <meta name="theme-color" content="#10243a">
+    <title>Grana Jovem — Seu dinheiro, suas escolhas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">G</div>
+                <div><strong>grana jovem</strong><small>SEU DINHEIRO, SUAS ESCOLHAS</small></div>
+            </div>
+            <nav class="nav" aria-label="Navegação principal">
+                <button class="active" data-view="dashboard"><span class="ico">▦</span> Visão geral</button><button
+                    data-view="transactions"><span class="ico">↕</span> Lançamentos</button><button
+                    data-view="goals"><span class="ico">◎</span> Minhas metas</button><button data-view="quotes"><span
+                        class="ico">↗</span> Cotações</button><button data-view="simulator"><span class="ico">◷</span>
+                    Simulador</button><button data-view="learn"><span class="ico">✦</span> Aprender</button>
+            </nav>
+            <div class="side-bottom">   <b>Pequenos hábitos, grandes conquistas.</b><br>Seu controle financeiro fica
+                salvo neste navegador.</div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">Painel financeiro</div>
+                    <h1 id="pageTitle">Visão geral</h1>
+                </div>
+                <div class="user"><span class="avatar">GJ</span> Meu espaço</div>
+            </header>
+            <section id="dashboard" class="view active">
+                <div class="welcome">
+                    <div>
+                        <div class="label">Comece pelo que importa</div>
+                        <h2>Seu dinheiro merece<br>um plano. </h2>
+                        <p>Acompanhe o que entra, o que sai e o que você está construindo. Um passo de cada vez.</p>
+                        <button class="btn primary" style="margin-top:18px" onclick="navigate('transactions')">Adicionar
+                            lançamento +</button>
+                    </div>
+                    <div class="welcome-art">💸</div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-head">Saldo disponível <span class="stat-icon">◉</span></div><strong
+                            id="balance">R$ 0,00</strong><span class="positive">Seu panorama atual</span>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-head">Receitas do mês <span class="stat-icon">↗</span></div><strong
+                            id="income">R$ 0,00</strong><span class="positive">Dinheiro que entrou</span>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-head">Despesas do mês <span class="stat-icon">↘</span></div><strong
+                            id="expense">R$ 0,00</strong><span class="negative">Dinheiro que saiu</span>
+                    </div>
+                </div>
+                <div class="grid2">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <div>
+                                <h3>Gastos por categoria</h3>
+                                <p>Despesas registradas neste mês</p>
+                            </div><span class="tag">MENSAL</span>
+                        </div>
+                        <div class="chart-wrap"><canvas id="expenseChart"
+                                aria-label="Gráfico de despesas por categoria"></canvas></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">
+                            <div>
+                                <h3>Metas em andamento</h3>
+                                <p>Continue avançando</p>
+                            </div><button class="btn small light" onclick="navigate('goals')">Ver todas</button>
+                        </div>
+                        <div id="dashboardGoals"></div>
+                    </div>
+                </div>
+                <div class="panel transactions">
+                    <div class="panel-title">
+                        <div>
+                            <h3>Últimos lançamentos</h3>
+                            <p>Seus movimentos recentes</p>
+                        </div><button class="btn small light" onclick="navigate('transactions')">Ver histórico</button>
+                    </div>
+                    <div id="recentTransactions"></div>
+                </div>
+            </section>
+            <section id="transactions" class="view">
+                <div class="section-heading">
+                    <div>
+                        <h2>Seus lançamentos</h2>
+                        <p>Registre entradas e despesas para acompanhar seu saldo.</p>
+                    </div>
+                </div>
+                <div class="two-panels">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h3>Novo lançamento</h3>
+                        </div>
+                        <form id="transactionForm">
+                            <div class="form-grid">
+                                <div class="field"><label for="type">Tipo</label><select id="type">
+                                        <option value="expense">Despesa</option>
+                                        <option value="income">Receita</option>
+                                    </select></div>
+                                <div class="field"><label for="amount">Valor (R$)</label><input id="amount"
+                                        type="number" min=".01" step=".01" required placeholder="0,00"></div>
+                                <div class="field"><label for="category">Categoria</label><select id="category">
+                                        <option>Alimentação</option>
+                                        <option>Transporte</option>
+                                        <option>Estudos</option>
+                                        <option>Lazer</option>
+                                        <option>Compras</option>
+                                        <option>Saúde</option>
+                                        <option>Salário / mesada</option>
+                                        <option>Outros</option>
+                                    </select></div>
+                                <div class="field"><label for="date">Data</label><input id="date" type="date" required>
+                                </div>
+                            </div>
+                            <div class="field" style="margin-top:14px"><label for="description">Descrição</label><input
+                                    id="description" maxlength="70" placeholder="Ex.: lanche, mesada..." required></div>
+                            <div class="form-actions"><button class="btn primary" type="submit">Salvar
+                                    lançamento</button></div>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h3>Histórico</h3><button class="btn small light" id="clearTransactions">Limpar</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="simple-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Data</th>
+                                        <th>Valor</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="goals" class="view">
+                <div class="section-heading">
+                    <div>
+                        <h2>Minhas metas</h2>
+                        <p>Transforme vontade em um plano possível.</p>
+                    </div>
+                </div>
+                <div class="two-panels">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h3>Criar meta</h3>
+                        </div>
+                        <form id="goalForm">
+                            <div class="field"><label for="goalName">Nome da meta</label><input id="goalName" required
+                                    maxlength="50" placeholder="Ex.: Meu primeiro notebook"></div>
+                            <div class="form-grid" style="margin-top:14px">
+                                <div class="field"><label for="goalTarget">Valor desejado (R$)</label><input
+                                        id="goalTarget" type="number" min="1" step=".01" required></div>
+                                <div class="field"><label for="goalSaved">Já guardado (R$)</label><input id="goalSaved"
+                                        type="number" min="0" step=".01" value="0"></div>
+                                <div class="field"><label for="goalDate">Prazo (opcional)</label><input id="goalDate"
+                                        type="date"></div>
+                            </div>
+                            <div class="form-actions"><button class="btn primary">Criar meta</button></div>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h3>Progresso</h3>
+                        </div>
+                        <div id="allGoals"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="quotes" class="view">
+                <div class="section-heading">
+                    <div>
+                        <h2>Mercado em foco</h2>
+                        <p>Cotações informativas, atualizadas pela AwesomeAPI.</p>
+                    </div><button class="btn light" id="refreshQuotes">↻ Atualizar</button>
+                </div>
+                <div class="quote-grid">
+                    <div class="quote">
+                        <div class="coin">$</div>
+                        <h3>Dólar americano</h3><strong id="usd">—</strong><small id="usdchange">USD/BRL</small>
+                    </div>
+                    <div class="quote">
+                        <div class="coin">€</div>
+                        <h3>Euro</h3><strong id="eur">—</strong><small id="eurchange">EUR/BRL</small>
+                    </div>
+                    <div class="quote">
+                        <div class="coin">₿</div>
+                        <h3>Bitcoin</h3><strong id="btc">—</strong><small id="btcchange">BTC/BRL</small>
+                    </div>
+                </div>
+                <div class="notice" id="quoteStatus">Buscando dados da API… As cotações são apenas informativas e não
+                    representam recomendação de investimento.</div>
+            </section>
+            <section id="simulator" class="view">
+                <div class="section-heading">
+                    <div>
+                        <h2>Simulador de rendimento</h2>
+                        <p>Compare cenários hipotéticos de juros compostos.</p>
+                    </div>
+                </div>
+                <div class="two-panels">
+                    <div class="panel">
+                        <form id="simForm">
+                            <div class="form-grid">
+                                <div class="field"><label for="simInitial">Valor inicial (R$)</label><input
+                                        id="simInitial" type="number" min="0" step=".01" value="500"></div>
+                                <div class="field"><label for="simMonthly">Aporte mensal (R$)</label><input
+                                        id="simMonthly" type="number" min="0" step=".01" value="100"></div>
+                                <div class="field"><label for="simRate">Taxa anual estimada (%)</label><input
+                                        id="simRate" type="number" min="0" max="100" step=".1" value="8"></div>
+                                <div class="field"><label for="simMonths">Prazo (meses)</label><input id="simMonths"
+                                        type="number" min="1" max="600" value="24"></div>
+                            </div>
+                            <div class="form-actions"><button class="btn primary">Calcular cenário</button></div>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h3>Resultado estimado</h3><span class="tag">SIMULAÇÃO</span>
+                        </div>
+                        <div class="eyebrow">Saldo final aproximado</div><strong id="simResult"
+                            style="font:800 32px Manrope;display:block;margin:12px 0">R$ 0,00</strong>
+                        <p id="simDetails" style="color:var(--muted);font-size:13px;line-height:1.6"></p>
+                        <div class="notice">Simulação educativa, não é promessa de rentabilidade. Não considera
+                            impostos, taxas ou inflação. Taxas reais variam.</div>
+                    </div>
+                </div>
+            </section>
+            <section id="learn" class="view">
+                <div class="section-heading">
+                    <div>
+                        <h2>Aprenda a cuidar da grana</h2>
+                        <p>Ideias rápidas para tomar decisões mais conscientes.</p>
+                    </div>
+                </div>
+                <div class="tip-grid">
+                    <article class="tip"><span class="tipno">01 / PLANEJAMENTO</span>
+                        <h3>Separe antes de gastar</h3>
+                        <p>Quando receber dinheiro, defina uma parte para guardar e outra para despesas. Um plano
+                            simples ajuda a evitar que tudo desapareça.</p><span class="tag">HÁBITO</span>
+                    </article>
+                    <article class="tip"><span class="tipno">02 / CONSUMO</span>
+                        <h3>Use a regra da pausa</h3>
+                        <p>Antes de uma compra não planejada, espere um pouco e pergunte: preciso disso agora? Cabe no
+                            meu orçamento? Existe opção melhor?</p><span class="tag">ESCOLHAS</span>
+                    </article>
+                    <article class="tip"><span class="tipno">03 / CRÉDITO</span>
+                        <h3>Entenda o custo total</h3>
+                        <p>Parcelas pequenas podem somar muito. Compare o valor total, juros e vencimentos antes de
+                            assumir um compromisso.</p><span class="tag">ATENÇÃO</span>
+                    </article>
+                    <article class="tip"><span class="tipno">04 / METAS</span>
+                        <h3>Transforme desejo em meta</h3>
+                        <p>Defina o que quer alcançar, quanto custa e em quanto tempo. Divida o valor em etapas
+                            realistas e acompanhe o progresso.</p><span class="tag">OBJETIVOS</span>
+                    </article>
+                    <article class="tip"><span class="tipno">05 / RESERVA</span>
+                        <h3>Construa aos poucos</h3>
+                        <p>Guardar pequenas quantias com frequência cria o hábito. A reserva serve para imprevistos, não
+                            para compras por impulso.</p><span class="tag">SEGURANÇA</span>
+                    </article>
+                    <article class="tip"><span class="tipno">06 / SEGURANÇA</span>
+                        <h3>Proteja seus dados</h3>
+                        <p>Não compartilhe senhas ou códigos. Desconfie de links inesperados e confirme cobranças
+                            diretamente nos canais oficiais.</p><span class="tag">DIGITAL</span>
+                    </article>
+                </div>
+            </section>
+            <footer style="margin-top:30px;color:var(--muted);font-size:11px;text-align:center">Grana Jovem · Educação
+                financeira para escolhas mais conscientes · Projeto acadêmico SENAI</footer>
+        </main>
+    </div>
+    <nav class="mobile-nav" aria-label="Navegação mobile"><button class="active"
+            data-view="dashboard">▦<span>Início</span></button><button
+            data-view="transactions">↕<span>Lançar</span></button><button
+            data-view="goals">◎<span>Metas</span></button><button
+            data-view="quotes">↗<span>Cotações</span></button><button data-view="learn">✦<span>Aprender</span></button>
+    </nav>
+    <script src="app.js"></script>
+</body>
+
+</html>
